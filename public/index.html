@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow — Task Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <h1>TaskFlow</h1>
+          <p class="subtitle">Minimalist task management</p>
+        </div>
+        <div
+          id="db-status"
+          class="status-badge status-checking"
+          aria-live="polite"
+          title="Checking backend database connection"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Checking DB...</span>
+        </div>
+      </header>
+
+      <section class="card composer-card" aria-label="Add a new task">
+        <form id="form" class="task-form" novalidate>
+          <label for="text" class="sr-only">Task description</label>
+          <input
+            id="text"
+            name="text"
+            type="text"
+            maxlength="200"
+            placeholder="Add a new task..."
+            autocomplete="off"
+            aria-describedby="message"
+          />
+          <button type="submit" id="add-btn" class="btn-primary">
+            Add Task
+          </button>
+        </form>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card tasks-card" aria-label="Saved tasks">
+        <div class="tasks-header">
+          <h2>Tasks</h2>
+          <span id="task-count" class="task-counter">0 tasks</span>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No tasks yet</p>
+          <p class="empty-subtitle">
+            Type a task above and press Enter or click Add Task.
+          </p>
+        </div>
+
+        <ul id="list" class="task-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>
